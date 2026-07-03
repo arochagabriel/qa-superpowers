@@ -101,6 +101,19 @@ hour. Conversely, a **Blocker**-severity bug in a feature flagged off for all
 users and scheduled for launch next quarter can be **P3** priority — nothing
 depends on it being fixed today.
 
+Severity and priority don't need to sit at opposite extremes to diverge —
+even a **Minor**-severity bug can be **P0** priority. Example: a cosmetic
+misalignment on a rarely-used account settings page — a label overlaps its
+input field, but the page is still fully usable and almost no one visits it.
+On its own that's **Minor** severity: a real defect, but small in impact and
+narrow in scope. Now say that exact settings page is the first screen a
+prospective enterprise customer will see during a contractually-committed
+live demo tomorrow morning. The severity hasn't changed — it's still a minor
+cosmetic defect — but the priority is **P0**: drop everything and fix it now,
+because the business cost of shipping it broken into that demo is high even
+though the underlying bug is small. Severity answers "how bad is the defect,"
+priority answers "how urgently must it be fixed" — here they land far apart.
+
 Never infer priority from severity or vice versa. State both, with the
 reasoning for each, even when they happen to match.
 
