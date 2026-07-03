@@ -1,0 +1,21 @@
+{
+  "name": "qa-superpowers",
+  "description": "A disciplined, phase-based testing methodology for QA engineers - manual, SDET, or both - modeled on obra/superpowers",
+  "version": "0.1.0",
+  "author": {
+    "name": "Gabriel Arocha",
+    "email": "mr.gabrielarocha@gmail.com"
+  },
+  "homepage": "https://github.com/gabrielarocha/qa-superpowers",
+  "repository": "https://github.com/gabrielarocha/qa-superpowers",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "qa",
+    "testing",
+    "sdet",
+    "playwright",
+    "test-design",
+    "workflows"
+  ]
+}
