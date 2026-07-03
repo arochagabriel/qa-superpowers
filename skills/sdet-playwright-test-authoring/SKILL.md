@@ -141,8 +141,8 @@ export class CheckoutPage {
     await this.page.getByRole('button', { name: 'Apply' }).click();
   }
 
-  async getInlineError(): Promise<string | null> {
-    return this.page.getByRole('alert').textContent();
+  inlineError(): Locator {
+    return this.page.getByRole('alert');
   }
 }
 ```
@@ -153,20 +153,22 @@ test('entering an invalid discount code shows an inline error message', async ({
   const checkout = new CheckoutPage(page);
   await checkout.applyDiscountCode('INVALID-CODE');
 
-  await expect(page.getByRole('alert')).toHaveText('This discount code is not valid.');
+  await expect(checkout.inlineError()).toHaveText('This discount code is not valid.');
 });
 ```
 
 - Methods are named for what the user is doing (`applyDiscountCode`,
   `login`, `submitOrder`), not for the DOM operation performed
   (`clickApplyButton`, `fillCodeInput`).
-- Methods that check state return a value or `Locator` the test asserts
-  on directly (as `getInlineError` does above) or the spec asserts
-  directly against a role/label locator obtained through the page object
-  — either way, the *raw locator construction for actions* stays inside the
-  class. A caller should never need to know the discount input is found via
-  `getByLabel('Discount code')`; it only needs to know it can call
-  `applyDiscountCode(code)`.
+- Methods that expose state for assertions return a `Locator` (as
+  `inlineError` does above), not a resolved value — returning the
+  `Locator` itself, rather than an already-read `.textContent()`, lets the
+  spec's assertion auto-wait and retry instead of snapshotting the DOM
+  once. The *raw locator construction* stays inside the class either way:
+  a caller should never need to know the discount input is found via
+  `getByLabel('Discount code')` or the error via `getByRole('alert')`; it
+  only needs to know it can call `applyDiscountCode(code)` and
+  `inlineError()`.
 - One class per page/component keeps a DOM change (a relabeled button, a
   restructured form) to a one-file fix instead of a find-and-replace across
   every spec that touches that page.
@@ -200,13 +202,15 @@ test('entering an invalid discount code shows an inline error message', async ({
 
   await checkout.applyDiscountCode('INVALID-CODE');
 
-  await expect(page.getByRole('alert')).toHaveText('This discount code is not valid.');
+  await expect(checkout.inlineError()).toHaveText('This discount code is not valid.');
 });
 ```
 
-Note the locator: `page.getByRole('alert')`, not `.error-message` or
-`div.banner-error`. No `waitForTimeout` anywhere — the `toHaveText`
-assertion auto-waits for the alert to appear and settle.
+Note the locator: `checkout.inlineError()` (backed by `page.getByRole('alert')`
+inside the page object), not `.error-message` or `div.banner-error`, and not
+a raw `page.getByRole(...)` call in the spec itself. No `waitForTimeout`
+anywhere — the `toHaveText` assertion auto-waits for the alert to appear and
+settle.
 
 **Run it before touching the feature.** If the inline error isn't wired up
 yet, this fails with something like "expected element to have text
@@ -220,7 +224,8 @@ must be fixed before this counts as a valid red.
 already exists and only the automation was missing, a locator correction)
 happen, followed by re-running the spec to confirm green.
 
-**Result:** locator is role-based (`getByRole('alert')`), no
+**Result:** locator is role-based (`getByRole('alert')`, reached through
+`checkout.inlineError()` rather than a raw locator in the spec), no
 `waitForTimeout` appears anywhere in the spec, and the test is run first —
 before any fix or feature work — specifically to confirm it fails for the
 missing-behavior reason rather than being written directly against an
