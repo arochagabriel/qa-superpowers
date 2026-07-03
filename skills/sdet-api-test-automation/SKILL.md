@@ -169,6 +169,19 @@ def auth_token():
 def api_client(auth_token):
     return httpx.Client(base_url=BASE_URL,
                          headers={"Authorization": f"Bearer {auth_token}"})
+
+def issue_token(role="user", expires_in=3600):
+    """Test-only helper that mints a token with the given claims — used only
+    by cases that are exercising the auth matrix itself (see auth_token
+    above for the shared, valid-token fixture used by every other test).
+    Hits the same test-token-issuing endpoint the login flow uses, but lets
+    the caller construct states the shared fixture can never produce: an
+    expired token (expires_in <= 0) or a token scoped to a specific role."""
+    response = httpx.post(f"{BASE_URL}/auth/test-tokens",
+                           json={"username": "test-user", "role": role,
+                                 "expires_in": expires_in})
+    response.raise_for_status()
+    return response.json()["token"]
 ```
 
 ```python
