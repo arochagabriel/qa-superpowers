@@ -42,7 +42,3 @@ Some QA engineers work exclusively manual, some exclusively SDET/automation. Thi
 - **Pure manual** testers only ever land on `manual-*` skills plus the cross-cutting ones (`bug-triage-and-reporting`, `regression-suite-maintenance`, `qa-sign-off-verification`).
 - **Pure SDET** engineers only ever land on `sdet-*` skills plus the same cross-cutting ones.
 - Nothing in this table requires a manual tester to automate, or an automation engineer to write manual test cases. Route to the skill the situation calls for; if that skill belongs to a track the user doesn't work in, say so and ask rather than assuming they want it.
-
-## Skill Priority
-
-When a situation could match more than one row, prefer the earliest phase in the workflow: planning before design, design before automation, automation before review. Cross-cutting skills (`bug-triage-and-reporting`) fire immediately whenever their trigger condition is met, regardless of what phase the current chain is in.
