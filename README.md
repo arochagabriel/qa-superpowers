@@ -17,6 +17,42 @@ engineer, whether they work purely manual, purely SDET, or both.
 /plugin install qa-superpowers
 ```
 
+## How it works
+
+There are no commands to memorize and nothing to invoke by hand. Each skill's
+frontmatter tells Claude the exact situation it applies to, and
+`using-qa-superpowers` fires before any QA task to decide which skill (if
+any) fits. You just describe what you're doing, in plain language.
+
+A typical flow across a single ticket:
+
+1. **"I just picked up JIRA-501: add a discount code field at checkout."**
+   → `manual-risk-based-test-planning` scores risk (impact × likelihood),
+   bands it, and returns a scope memo.
+2. **"Design the test cases."**
+   → `manual-test-case-design` applies equivalence partitioning, boundary
+   value analysis, decision tables, and error guessing — a real case table,
+   not just the happy path.
+3. **"Automate the invalid-code case."**
+   → `sdet-playwright-test-authoring` writes the test first, confirms it
+   fails for the right reason, and follows role/label-based locators with no
+   arbitrary sleeps.
+4. **A PR adds that test.**
+   → `sdet-test-automation-review` reviews it against a concrete checklist
+   (flakiness, over-mocking, fragile selectors) — never a generic "looks
+   fine."
+5. **A bug turns up along the way.**
+   → `bug-triage-and-reporting` requires repro steps and environment
+   isolation before it's fileable — "sometimes it breaks" isn't enough.
+6. **"Sign off the ticket."**
+   → `qa-sign-off-verification` refuses to sign off on "I tested it, it's
+   fine" — it asks for per-case pass/fail evidence and checks for open bugs
+   first.
+
+Every skill is a plain-Markdown `SKILL.md` file — no code runs on its own.
+You're always the one driving; the skill just won't let the agent skip a
+step or take a shortcut on your behalf.
+
 ## Skills
 
 Every skill lives in `skills/` and is discovered automatically once the
