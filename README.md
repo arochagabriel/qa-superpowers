@@ -13,7 +13,7 @@ engineer, whether they work purely manual, purely SDET, or both.
 ## Install
 
 ```
-/plugin marketplace add https://github.com/gabrielarocha/qa-superpowers
+/plugin marketplace add https://github.com/arochagabriel/qa-superpowers
 /plugin install qa-superpowers
 ```
 
